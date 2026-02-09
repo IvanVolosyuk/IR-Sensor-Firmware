@@ -19,6 +19,17 @@ To write the fuse value (low fuse):
 
 For the schematics for the R2 variant of Dave's board, email developer@robo3d.com.
 
+## Hardware Compatibility & Troubleshooting
+
+### SKR Mini E3 V2.0 (and similar boards)
+If you are using this sensor with an SKR Mini E3 V2.0, avoid using the **Neopixel** port (`PA8`). This port includes a unidirectional level-shifting buffer (74HCT1G125) designed to boost the 3.3V signal to 5V for LED strips. Because this buffer is one-way, it prevents the sensor's signal from reaching the MCU.
+
+**Recommended Pins:**
+* **E0-STOP (`PC15`)**: This is a direct-to-MCU pin and is compatible with the sensor.
+* **Z-PROBE (`PC14`)**: Another direct-to-MCU pin. Note that the Z-PROBE header on the SKR Mini E3 V2.0 has a non-standard 5-pin layout, so ensure your 5V and GND wires are correctly positioned.
+
+If you find that `QUERY_PROBE` always returns "open" even though the sensor's LED reacts to triggers, verify that you are using a pin with a direct connection to the MCU and not a buffered output.
+
 ###Robo does not sell these boards individually!
 
 If you want to get your hands on the latest version of Dave's Mini IR sensor, please check out his blog and follow the links to the appropriate store: https://miscsolutions.wordpress.com/mini-height-sensor-board/
